@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxim</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="map-panel" aria-label="Route preview">
+        <div class="top-bar">
+          <button class="icon-button" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="kicker">Metro Manila</p>
+            <h1>Maxim</h1>
+          </div>
+          <button class="profile-button" aria-label="View profile">EQ</button>
+        </div>
+
+        <div class="map-art" aria-hidden="true">
+          <div class="road road-a"></div>
+          <div class="road road-b"></div>
+          <div class="road road-c"></div>
+          <div class="water"></div>
+          <div class="route-line"></div>
+          <div class="pin pickup-pin"></div>
+          <div class="pin dropoff-pin"></div>
+          <div class="driver-dot"></div>
+        </div>
+
+        <div class="status-strip">
+          <div>
+            <span>Nearest rider</span>
+            <strong>3 min</strong>
+          </div>
+          <div>
+            <span>Estimated fare</span>
+            <strong id="mapFare">PHP 92</strong>
+          </div>
+          <div>
+            <span>Trip distance</span>
+            <strong id="mapDistance">4.2 km</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-panel" aria-label="Book a service">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="mode-tabs" role="tablist" aria-label="Service type">
+          <button class="tab active" type="button" data-mode="ride">Ride</button>
+          <button class="tab" type="button" data-mode="delivery">Delivery</button>
+        </div>
+
+        <form class="booking-form">
+          <label>
+            <span>Pickup</span>
+            <input id="pickup" value="SM City North EDSA" autocomplete="off" />
+          </label>
+          <label>
+            <span id="dropoffLabel">Drop-off</span>
+            <input id="dropoff" value="Bonifacio High Street" autocomplete="off" />
+          </label>
+        </form>
+
+        <div class="service-grid" aria-label="Service options">
+          <button class="service-card active" type="button" data-type="motor" data-base="62">
+            <span class="service-icon motor-icon"></span>
+            <span>
+              <strong>Motor</strong>
+              <small>Fast city trips</small>
+            </span>
+          </button>
+          <button class="service-card" type="button" data-type="car" data-base="145">
+            <span class="service-icon car-icon"></span>
+            <span>
+              <strong>Car</strong>
+              <small>Comfy ride</small>
+            </span>
+          </button>
+          <button class="service-card" type="button" data-type="parcel" data-base="78">
+            <span class="service-icon parcel-icon"></span>
+            <span>
+              <strong>Parcel</strong>
+              <small>Small package</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="driver-card" id="driverCard" hidden>
+          <div class="driver-avatar">JM</div>
+          <div>
+            <strong id="driverName">Juan is on the way</strong>
+            <span id="driverMeta">Honda Click - ABC 1234 - 4.9 rating</span>
+          </div>
+          <button type="button" class="call-button">Call</button>
+        </div>
+
+        <div class="recent">
+          <h2>Recent places</h2>
+          <button type="button" data-place="UP Town Center">UP Town Center</button>
+          <button type="button" data-place="NAIA Terminal 3">NAIA Terminal 3</button>
+          <button type="button" data-place="Ayala Malls Manila Bay">Ayala Malls Manila Bay</button>
+        </div>
+
+        <div class="bottom-action">
+          <div class="fare-card">
+            <div>
+              <span>Total</span>
+              <strong id="fare">PHP 92</strong>
+            </div>
+            <p id="fareNote">Includes driver matching and standard city rate.</p>
+          </div>
+
+          <button class="book-button" id="bookButton" type="button">Find rider</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
